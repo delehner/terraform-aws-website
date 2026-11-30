@@ -2,6 +2,12 @@
 
 All notable changes to this module are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## v1.0.2
+
+### Fixed
+
+- The placeholder code of the viewer-request and viewer-response Lambda@Edge functions returned an API Gateway-style object (`statusCode` and `body`), which CloudFront rejects with `LambdaValidationError`. Every request got HTTP 502 between the first apply and the consumer's first real edge deploy. The placeholders now pass through: viewer-request returns the incoming `request` and viewer-response returns the incoming `response`, both unchanged, so the site is served from the deployment bucket until real handlers are published. Existing functions are not changed (`filename` and `source_code_hash` are ignored after creation, and consumers replace the code with `update-function-code`); only functions created from now on get the new placeholders.
+
 ## v1.0.1
 
 ### Fixed

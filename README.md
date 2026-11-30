@@ -1,6 +1,6 @@
 # Terraform - Website Module
 
-This Terraform module provides all the necessary resources to deploy a website application architecture on AWS: a public S3 deployment bucket, a private S3 bucket for Lambda@Edge artifacts, viewer-request and viewer-response Lambda@Edge functions (with placeholder code), a CloudFront distribution and Route 53 alias records.
+This Terraform module provides all the necessary resources to deploy a website application architecture on AWS: a public S3 deployment bucket, a private S3 bucket for Lambda@Edge artifacts, viewer-request and viewer-response Lambda@Edge functions (with pass-through placeholder code), a CloudFront distribution and Route 53 alias records. The placeholders forward the viewer request and response unchanged, so the site is served straight from the deployment bucket until your own edge handlers are deployed.
 
 Lambda@Edge functions must be created in `us-east-1`, so the AWS provider passed to this module must target that region.
 

@@ -3,12 +3,8 @@ data "archive_file" "dummy_request" {
   output_path = "${path.module}/tmp/dummy_viewer_request.zip"
   source {
     content  = <<EOF
-exports.handler = async (event, context) => {
-  return {
-    statusCode: 200,
-    body: "Just a dummy!"
-  };
-};
+// Placeholder: forwards the viewer request unchanged until the real handler is deployed.
+exports.handler = async (event) => event.Records[0].cf.request;
 EOF
     filename = "viewer_request.js"
   }
@@ -19,12 +15,8 @@ data "archive_file" "dummy_response" {
   output_path = "${path.module}/tmp/dummy_viewer_response.zip"
   source {
     content  = <<EOF
-exports.handler = async (event, context) => {
-  return {
-    statusCode: 200,
-    body: "Just a dummy!"
-  };
-};
+// Placeholder: returns the viewer response unchanged until the real handler is deployed.
+exports.handler = async (event) => event.Records[0].cf.response;
 EOF
     filename = "viewer_response.js"
   }
